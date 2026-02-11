@@ -1,0 +1,26 @@
+{
+    "name": "terred",
+    "private": true,
+    "scripts": {
+        "build": "yarn workspace terred build && yarn workspace terred-backend build",
+        "build:turbo": "turbo build",
+        "dev": "concurrently \"yarn workspace terred dev\" \"yarn workspace terred-backend start:dev\"",
+        "dev:turbo": "turbo dev",
+        "lint": "turbo lint",
+        "format": "prettier --write \"**/*.{ts,tsx,md}\""
+    },
+    "devDependencies": {
+        "concurrently": "^9.2.1",
+        "prettier": "^3.2.5",
+        "turbo": "^2.8.5",
+        "typescript": "^5.4.5"
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "packageManager": "yarn@1.22.19",
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ]
+}
